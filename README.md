@@ -146,6 +146,33 @@ docker buildx ls
 
 You should see `linux/amd64` and `linux/arm64` in the platforms list.
 
+#### Updating the Builder
+
+The builder runs in its own BuildKit container, which does not update itself. To update it, remove the builder and create it again with the latest BuildKit image:
+
+```bash
+# Download the latest BuildKit image
+docker pull moby/buildkit:buildx-stable-1
+
+# Remove the old builder (this also deletes its build cache)
+docker buildx rm multiplatform
+
+# Create and start a new one
+docker buildx create --name multiplatform --use --bootstrap
+```
+
+Check the BuildKit version:
+
+```bash
+docker buildx inspect multiplatform
+```
+
+If you only deleted the BuildKit image or container, the builder's saved entry still exists, and `docker buildx create` fails with `existing instance for "multiplatform"`. Start the existing builder again instead:
+
+```bash
+docker buildx inspect multiplatform --bootstrap
+```
+
 #### Build Multi-Platform Images
 
 **Build and push to Docker Hub:**
@@ -158,17 +185,21 @@ docker buildx build \
   .
 ```
 
-**Build for multiple platforms without pushing (local testing):**
+**Build a local image without pushing (local testing):**
 
 ```bash
+# Apple Silicon (use linux/amd64 on Intel)
 docker buildx build \
-  --platform linux/amd64,linux/arm64 \
+  --platform linux/arm64 \
   -t svetlint/svetlin-website-next:1.0.0 \
   --load \
   .
+
+# Run it, then open http://localhost:3000
+docker run --rm -p 3000:3000 svetlint/svetlin-website-next:1.0.0
 ```
 
-**Note:** When using `--load`, you can only build for your local architecture. For actual multi-platform builds, use `--push` or save to a tar file.
+**Note:** `--load` takes one platform at a time. With several, it fails with `docker exporter does not currently support exporting manifest lists`. For multi-platform builds, use `--push` or save to a tar file.
 
 **Build and save to tar file:**
 
