@@ -121,6 +121,7 @@ The compose file includes:
 - **Health checks:** Monitors application health every 30 seconds
 - **Named container:** Easy to identify and manage
 - **Port mapping:** Exposes port 3000
+- **Hardening:** Read-only filesystem (except the in-memory image cache), no Linux capabilities, no privilege escalation
 
 ### Multi-Platform Docker Build
 
@@ -263,8 +264,17 @@ docker logs -f <container-id>
 ```
 
 **Execute commands inside running container:**
+
+The production image has no shell, so `docker exec -it <container-id> sh` does not work. Run `node` instead:
+
 ```bash
-docker exec -it <container-id> sh
+docker exec <container-id> node -e "console.log(require('fs').readdirSync('/app'))"
+```
+
+For an interactive shell, use Docker Desktop's debug tool:
+
+```bash
+docker debug <container-id>
 ```
 
 **Inspect image details:**
@@ -380,9 +390,9 @@ docker login
 - **Base Image:** Node 26 Alpine (Docker Hardened Image)
 - **Architecture Support:** linux/amd64, linux/arm64
 - **Exposed Port:** 3000
-- **User:** Non-root user (nextjs:nodejs)
+- **User:** Non-root user (node, UID 1000)
 - **Build Type:** Multi-stage with standalone output
-- **Approximate Size:** ~150-200MB (optimized)
+- **Approximate Size:** ~230MB
 
 ## Tech Stack
 
