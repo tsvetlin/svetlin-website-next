@@ -10,7 +10,7 @@ export default function ExperienceSection() {
       companyUrl: 'https://www.instructure.com/',
       jobTitle: 'Senior Software Engineer',
       description:
-        'I mainly work on Outcomes, a product that helps educators to assess students and improve their learning outcomes. I am leading the modernization efforts on breaking out Outcomes from the Canvas monolith into different microservices. To find a more easily maintainble and cost effective solution.',
+        'I mainly work on Outcomes and Canvas LMS, a product that helps educators to assess students and improve their learning outcomes. I am leading the modernization efforts on breaking out Outcomes from the Canvas monolith into different microservices. To find a more easily maintainble and cost effective solution.',
       technologies: [
         'Ruby',
         'Ruby on Rails',
