@@ -1,6 +1,6 @@
 # Svetlin Website - Next.js
 
-Personal portfolio website built with Next.js 15, React 19, TypeScript, and Tailwind CSS.
+Personal portfolio website built with Next.js 16, React 19, TypeScript, and Tailwind CSS.
 
 ## Getting Started
 
@@ -346,7 +346,7 @@ docker login
 
 ## Docker Image Details
 
-- **Base Image:** Node 20 Alpine (minimal size)
+- **Base Image:** Node 26 Alpine (Docker Hardened Image)
 - **Architecture Support:** linux/amd64, linux/arm64
 - **Exposed Port:** 3000
 - **User:** Non-root user (nextjs:nodejs)
@@ -355,7 +355,7 @@ docker login
 
 ## Tech Stack
 
-- **Framework:** Next.js 15
+- **Framework:** Next.js 16
 - **React:** 19
 - **TypeScript:** 5
 - **Styling:** Tailwind CSS 3.4

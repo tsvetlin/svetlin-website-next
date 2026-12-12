@@ -1,7 +1,7 @@
 # Multi-stage Dockerfile for Next.js application
 # Supports both linux/amd64 (Intel) and linux/arm64 (Apple Silicon)
 
-FROM dhi.io/node:25-alpine3.22-sfw-dev AS base
+FROM dhi.io/node:26-alpine3.24-sfw-dev AS base
 
 # Install dependencies only when needed
 FROM base AS deps
