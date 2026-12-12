@@ -1,6 +1,6 @@
 # Svetlin Website - Next.js
 
-Personal portfolio website built with Next.js 15, React 19, TypeScript, and Tailwind CSS.
+Personal portfolio website built with Next.js 16, React 19, TypeScript, and Tailwind CSS.
 
 ## Getting Started
 
@@ -121,6 +121,7 @@ The compose file includes:
 - **Health checks:** Monitors application health every 30 seconds
 - **Named container:** Easy to identify and manage
 - **Port mapping:** Exposes port 3000
+- **Hardening:** Read-only filesystem (except the in-memory image cache), no Linux capabilities, no privilege escalation
 
 ### Multi-Platform Docker Build
 
@@ -146,6 +147,33 @@ docker buildx ls
 
 You should see `linux/amd64` and `linux/arm64` in the platforms list.
 
+#### Updating the Builder
+
+The builder runs in its own BuildKit container, which does not update itself. To update it, remove the builder and create it again with the latest BuildKit image:
+
+```bash
+# Download the latest BuildKit image
+docker pull moby/buildkit:buildx-stable-1
+
+# Remove the old builder (this also deletes its build cache)
+docker buildx rm multiplatform
+
+# Create and start a new one
+docker buildx create --name multiplatform --use --bootstrap
+```
+
+Check the BuildKit version:
+
+```bash
+docker buildx inspect multiplatform
+```
+
+If you only deleted the BuildKit image or container, the builder's saved entry still exists, and `docker buildx create` fails with `existing instance for "multiplatform"`. Start the existing builder again instead:
+
+```bash
+docker buildx inspect multiplatform --bootstrap
+```
+
 #### Build Multi-Platform Images
 
 **Build and push to Docker Hub:**
@@ -158,17 +186,21 @@ docker buildx build \
   .
 ```
 
-**Build for multiple platforms without pushing (local testing):**
+**Build a local image without pushing (local testing):**
 
 ```bash
+# Apple Silicon (use linux/amd64 on Intel)
 docker buildx build \
-  --platform linux/amd64,linux/arm64 \
+  --platform linux/arm64 \
   -t svetlint/svetlin-website-next:1.0.0 \
   --load \
   .
+
+# Run it, then open http://localhost:3000
+docker run --rm -p 3000:3000 svetlint/svetlin-website-next:1.0.0
 ```
 
-**Note:** When using `--load`, you can only build for your local architecture. For actual multi-platform builds, use `--push` or save to a tar file.
+**Note:** `--load` takes one platform at a time. With several, it fails with `docker exporter does not currently support exporting manifest lists`. For multi-platform builds, use `--push` or save to a tar file.
 
 **Build and save to tar file:**
 
@@ -232,8 +264,17 @@ docker logs -f <container-id>
 ```
 
 **Execute commands inside running container:**
+
+The production image has no shell, so `docker exec -it <container-id> sh` does not work. Run `node` instead:
+
 ```bash
-docker exec -it <container-id> sh
+docker exec <container-id> node -e "console.log(require('fs').readdirSync('/app'))"
+```
+
+For an interactive shell, use Docker Desktop's debug tool:
+
+```bash
+docker debug <container-id>
 ```
 
 **Inspect image details:**
@@ -346,16 +387,16 @@ docker login
 
 ## Docker Image Details
 
-- **Base Image:** Node 20 Alpine (minimal size)
+- **Base Image:** Node 26 Alpine (Docker Hardened Image)
 - **Architecture Support:** linux/amd64, linux/arm64
 - **Exposed Port:** 3000
-- **User:** Non-root user (nextjs:nodejs)
+- **User:** Non-root user (node, UID 1000)
 - **Build Type:** Multi-stage with standalone output
-- **Approximate Size:** ~150-200MB (optimized)
+- **Approximate Size:** ~230MB
 
 ## Tech Stack
 
-- **Framework:** Next.js 15
+- **Framework:** Next.js 16
 - **React:** 19
 - **TypeScript:** 5
 - **Styling:** Tailwind CSS 3.4
