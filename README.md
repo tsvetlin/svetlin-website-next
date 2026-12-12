@@ -39,7 +39,7 @@ This project supports containerized deployment with multi-platform builds for bo
 Build a Docker image for your local architecture:
 
 ```bash
-docker build -t svetlint/svetlin-website-next:1.0.0 .
+docker build --pull -t svetlint/svetlin-website-next:1.0.0 .
 ```
 
 Run the container locally:
@@ -179,7 +179,7 @@ docker buildx inspect multiplatform --bootstrap
 **Build and push to Docker Hub:**
 
 ```bash
-docker buildx build \
+docker buildx build --pull \
   --platform linux/amd64,linux/arm64 \
   -t svetlint/svetlin-website-next:1.0.0 \
   --push \
@@ -190,7 +190,7 @@ docker buildx build \
 
 ```bash
 # Apple Silicon (use linux/amd64 on Intel)
-docker buildx build \
+docker buildx build --pull \
   --platform linux/arm64 \
   -t svetlint/svetlin-website-next:1.0.0 \
   --load \
@@ -205,7 +205,7 @@ docker run --rm -p 3000:3000 svetlint/svetlin-website-next:1.0.0
 **Build and save to tar file:**
 
 ```bash
-docker buildx build \
+docker buildx build --pull \
   --platform linux/amd64,linux/arm64 \
   -t svetlint/svetlin-website-next:1.0.0 \
   -o type=tar,dest=svetlin-website.tar \
@@ -217,7 +217,7 @@ docker buildx build \
 **Build with multiple tags:**
 
 ```bash
-docker buildx build \
+docker buildx build --pull \
   --platform linux/amd64,linux/arm64 \
   -t svetlint/svetlin-website-next:1.0.0 \
   -t svetlint/svetlin-website-next:latest \
@@ -229,19 +229,37 @@ docker buildx build \
 
 ```bash
 # For Intel/AMD processors
-docker buildx build \
+docker buildx build --pull \
   --platform linux/amd64 \
   -t svetlint/svetlin-website-next:1.0.0-amd64 \
   --push \
   .
 
 # For Apple Silicon
-docker buildx build \
+docker buildx build --pull \
   --platform linux/arm64 \
   -t svetlint/svetlin-website-next:1.0.0-arm64 \
   --push \
   .
 ```
+
+### Keeping Base Images Up to Date
+
+The `dhi.io/node` base images get regular security fixes. The `--pull` flag in the build commands makes Docker check for the newest version of each one.
+
+A published image never picks up these fixes by itself. Rebuild, push and redeploy about once a month, and whenever a serious Node.js or Alpine vulnerability is announced, even if the code has not changed. Use a new version tag each time, so you can roll back.
+
+To check whether a rebuild is due, compare the current digest of the production base image with the one your published image was built from:
+
+```bash
+# Current base image
+docker buildx imagetools inspect dhi.io/node:26-alpine3.24
+
+# Base images used by the published image (look for dhi.io/node and its digest)
+docker buildx imagetools inspect svetlint/svetlin-website-next:1.0.0 --format '{{json .Provenance}}'
+```
+
+The tags stay on Node 26 and Alpine 3.24. Update them in the `Dockerfile` before either version reaches end of life.
 
 ### Useful Docker Commands
 
