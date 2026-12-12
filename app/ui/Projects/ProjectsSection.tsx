@@ -4,6 +4,13 @@ import ProjectCard from './ProjectCard';
 export default function ProjectsSection() {
   const projects: Project[] = [
     {
+      title: 'Pour Joy',
+      description: 'A relaxing water sorting game written in Godot',
+      image: '/pour-joy-feature-graphic.png',
+      technologies: ['Godot', 'iOS', 'Android'],
+      url: '/pour-joy',
+    },
+    {
       title: 'Together',
       description:
         'A new version of the Together app, built with React Native for both Android and iOS. It features a modern design and new functionalities.',
