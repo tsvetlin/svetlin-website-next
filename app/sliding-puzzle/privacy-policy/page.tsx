@@ -70,8 +70,8 @@ export default function Page() {
         </h2>
         <p className="mb-4">
           AdMob and Firebase may use cookies and similar tracking technologies
-          to collect and analyze user data. You can manage ad personalization
-          &apos;s ad settings:{' '}
+          to collect and analyze user data. You can manage ad
+          personalization&apos;s ad settings:{' '}
           <a
             href="https://adssettings.google.com"
             target="_blank"
