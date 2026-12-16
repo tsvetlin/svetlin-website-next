@@ -63,11 +63,6 @@ export default function Page() {
             Settings → Privacy options.
           </li>
           <li>
-            Where the law requires it, the App asks for your consent before it
-            shows ads. You can change your answer at any time in the App, under
-            Settings → Privacy options.
-          </li>
-          <li>
             On Android, you can reset or delete your advertising ID in your
             phone&apos;s privacy settings, under Ads.
           </li>

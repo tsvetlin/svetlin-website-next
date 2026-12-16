@@ -6,22 +6,40 @@ import Image from 'next/image';
 export default function Page() {
   const images = [
     {
-      src: '/slide1.png',
-      alt: 'Main menu of the application',
-      width: 400,
-      height: 300,
+      src: '/logic-slide/01_hero.png',
+      alt: 'Hero',
+      width: 410,
+      height: 198,
     },
     {
-      src: '/slide2.png',
-      alt: 'Level selector screen of the application',
-      width: 400,
-      height: 300,
+      src: '/logic-slide/02_win.png',
+      alt: 'Win',
+      width: 410,
+      height: 198,
     },
     {
-      src: '/slide3.png',
-      alt: 'Game screen of the application',
-      width: 400,
-      height: 300,
+      src: '/logic-slide/03_boards.png',
+      alt: 'Boards',
+      width: 410,
+      height: 198,
+    },
+    {
+      src: '/logic-slide/04_picture.png',
+      alt: 'Picture',
+      width: 410,
+      height: 198,
+    },
+    {
+      src: '/logic-slide/05_levels.png',
+      alt: 'Levels',
+      width: 410,
+      height: 198,
+    },
+    {
+      src: '/logic-slide/06_daily.png',
+      alt: 'Daily',
+      width: 410,
+      height: 198,
     },
   ];
 
@@ -31,41 +49,23 @@ export default function Page() {
         <BackToProcjectsButton />
         <h1 className="text-4xl font-bold mb-4">Logic Slide</h1>
         <p className="mb-4">
-          I built <b>Logic Slide</b>, a modern take on the classic 15-puzzle
-          game, to explore how far{' '}
-          <a
-            href="https://reactnative.dev/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-tertiary"
-          >
-            React Native
-          </a>{' '}
-          has come since I last used it in 2018. This project was my deep dive
-          into <b>cross-platform mobile development</b>, and it gave me hands-on
-          experience with the latest tooling and best practices.
+          This is the second version of <b>Logic Slide</b>, a modern take on the
+          classic 15-puzzle game. I rebuilt it because after 1.5 years I felt
+          the game was not good enough.
         </p>
-        <p className="mb-4">
-          Along the way, I integrated features like multiple game modes
-          (Challenge & Free Play), level progression, ads, and in-app purchases.
-          I also explored <b>mobile data storage</b> using{' '}
-          <a
-            href="https://github.com/Tencent/MMKV"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-tertiary"
-          >
-            MMKV
-          </a>
-          , which offered impressive performance for persisting user data across
-          sessions.
-        </p>
-        <p className="mb-4">
-          From designing a fluid UI to handling device-specific quirks and
-          platform differences, this project helped me understand the unique
-          <b>challenges of mobile development</b>, from gesture handling to app
-          lifecycle and performance tuning.
-        </p>
+
+        <h3 className="text-2xl font-bold mt-4 mb-4">Demo Video</h3>
+        <div className="flex justify-center mb-4">
+          <iframe
+            src="https://youtube.com/embed/ebDrJnxqzM4"
+            title="Logic Slide Demo Video"
+            width="300"
+            height="500"
+            className="rounded-lg"
+            allowFullScreen
+          ></iframe>
+        </div>
+
         <p className="mb-4">
           The app is now live on both the App Store and Google Play Store.
         </p>

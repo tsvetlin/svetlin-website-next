@@ -4,6 +4,14 @@ import ProjectCard from './ProjectCard';
 export default function ProjectsSection() {
   const projects: Project[] = [
     {
+      title: 'Logic Slide',
+      description:
+        'A simple puzzle game released to the App Store and Play Store.',
+      image: '/logic-slide/feature-graphic.png',
+      technologies: ['Godot', 'Android', 'iOS'],
+      url: '/sliding-puzzle',
+    },
+    {
       title: 'Pour Joy',
       description: 'A relaxing water sorting game written in Godot',
       image: '/pour-joy-feature-graphic.png',
@@ -19,12 +27,12 @@ export default function ProjectsSection() {
       url: '/together',
     },
     {
-      title: 'Logic Slide',
+      title: 'Logic Slide (v1)',
       description:
         'A simple puzzle game released to the App Store and Play Store.',
       image: '/logic-slide.png',
       technologies: ['React Native', 'Expo', 'TypeScript', 'Android', 'iOS'],
-      url: '/sliding-puzzle',
+      url: '/sliding-puzzle-v1',
     },
     {
       title: 'Gastro Captain HTMX',
