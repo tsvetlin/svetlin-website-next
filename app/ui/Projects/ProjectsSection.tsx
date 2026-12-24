@@ -4,6 +4,14 @@ import ProjectCard from './ProjectCard';
 export default function ProjectsSection() {
   const projects: Project[] = [
     {
+      title: 'Bus Jamboree',
+      description:
+        'A fun and engaging bus-themed puzzle game available on iOS and Android.',
+      image: '/bus-jamboree/feature-graphic.png',
+      technologies: ['Godot', 'iOS', 'Android'],
+      url: '/bus-jamboree',
+    },
+    {
       title: 'Logic Slide',
       description:
         'A simple puzzle game released to the App Store and Play Store.',
